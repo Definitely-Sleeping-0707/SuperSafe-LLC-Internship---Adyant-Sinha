@@ -10,7 +10,7 @@
 /* Background Image Settings */
 html,body{width:100%;min-height:100%;margin:0;padding:0;background-image:url('/faxy_bg.png');background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat;font-family:'Segoe UI',system-ui,sans-serif;background-color:var(--bg)}
 
-/* Dynamic overlay that flawlessly tints the background image with your Accent Color and Mode */
+/* Dynamic overlay */
 body::before {
   content: '';
   position: fixed;
@@ -33,15 +33,20 @@ body::before {
 .tbar, .wb, .bn { position: relative; z-index: 10; }
 .tbar{background:var(--acc);display:flex;align-items:center;gap:10px;padding:9px 14px}
 .logo{display:flex;align-items:center;gap:8px;flex:1}.logo span{color:#fff;font-size:16px;font-weight:500;letter-spacing:1.2px}
-.pbtn{width:28px;height:28px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}.pbtn:hover{background:rgba(255,255,255,.28)}
+.pbtn{width:28px;height:28px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:background .15s}.pbtn:hover{background:rgba(255,255,255,.28)}
+
+/* New Top-Right Logout Button */
+.lo-btn{height:28px;padding:0 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);display:none;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:12px;font-weight:500;gap:6px;font-family:inherit;transition:background .15s, border-color .15s;border-radius:3px;}
+.lo-btn:hover{background:rgba(217,64,64,.85);border-color:rgba(255,255,255,.4)}
+.lo-btn.vis{display:inline-flex}
 
 .wb{position:relative;overflow:hidden;flex:1;max-height:none;}
 
 .sc{position:absolute;inset:0;padding:20px 24px;display:flex;flex-direction:column;opacity:0;transform:translateX(4px);transition:opacity .22s,transform .22s;pointer-events:none;overflow-y:auto;color:var(--t1)}.sc::-webkit-scrollbar{width:4px}.sc::-webkit-scrollbar-thumb{background:var(--t3)}.sc.active{opacity:1;transform:translateX(0);pointer-events:all}
 .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.sh-t{font-size:17px;font-weight:500;color:var(--t1)}.sh-s{font-size:11px;color:var(--t3);margin-top:2px}.shc{text-align:center}
 .sh-search{margin-bottom:14px}.sh-search .fi{width:100%;padding:10px 12px;font-size:14px;border:2px solid;border-top-color:var(--fh);border-left-color:var(--fh);border-bottom-color:var(--fs);border-right-color:var(--fs);background:var(--s1);color:var(--t1);outline:none}.sh-search .fi:focus{border-top-color:var(--acc);border-left-color:var(--acc)}
-.ibtn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);background:var(--s2);border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--fs);flex-shrink:0}.ibtn:hover{filter:brightness(1.08)}.ibtn:active{border-top-color:var(--bs);border-left-color:var(--bs);border-bottom-color:var(--bh);border-right-color:var(--bh)}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);border:1px solid var(--ok-b);padding:4px 10px;font-size:12px;color:var(--ok);margin-bottom:14px}.pdot{width:6px;height:6px;background:var(--ok);flex-shrink:0}
+.ibtn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);background:var(--s2);border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs);flex-shrink:0}.ibtn:hover{filter:brightness(1.08)}.ibtn:active{border-top-color:var(--bs);border-left-color:var(--bs);border-bottom-color:var(--bh);border-right-color:var(--bh)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);border:1px solid var(--ok-b);padding:4px 10px;font-size:12px;color:var(--ok);margin-bottom:14px;cursor:pointer;user-select:none;transition:filter .12s}.pill:hover{filter:brightness(.95)}.pdot{width:6px;height:6px;background:var(--ok);flex-shrink:0}
 .fr{margin-bottom:13px}.fl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
 .fi{width:100%;background:var(--s1);border:2px solid;border-top-color:var(--fh);border-left-color:var(--fh);border-bottom-color:var(--fs);border-right-color:var(--fs);padding:9px 12px;color:var(--t1);font-size:14px;outline:none;font-family:inherit}.fi::placeholder{color:var(--t3)}.fi:focus{border-top-color:var(--acc);border-left-color:var(--acc)}
 .chips{display:flex;gap:7px;margin-top:6px}.chip{width:26px;height:26px;cursor:pointer;flex-shrink:0;border:2px solid;border-top-color:rgba(255,255,255,.55);border-left-color:rgba(255,255,255,.55);border-bottom-color:rgba(0,0,0,.3);border-right-color:rgba(0,0,0,.3);transition:transform .1s}.chip:hover{transform:scale(1.1)}.chip.on{border-top-color:rgba(0,0,0,.42);border-left-color:rgba(0,0,0,.42);border-bottom-color:rgba(255,255,255,.5);border-right-color:rgba(255,255,255,.5);outline:2px solid var(--t1)}
@@ -79,6 +84,63 @@ body::before {
 .sent-indicator.visible{opacity:1;transform:translateX(-50%) translateY(0)}
 
 svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+
+/* --- Professional Custom Slider --- */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+}
+input[type=range]:focus {
+  outline: none;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: var(--s3);
+  border-radius: 3px;
+  border: 1px solid var(--bs);
+}
+input[type=range]::-webkit-slider-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: var(--acc);
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  border: 2px solid #fff;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  filter: brightness(1.1);
+}
+input[type=range]::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: var(--s3);
+  border-radius: 3px;
+  border: 1px solid var(--bs);
+}
+input[type=range]::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: var(--acc);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+input[type=range]::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  filter: brightness(1.1);
+}
 
 /* --- Session Timeout Modal Styles --- */
 .t-mod{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px)}
@@ -160,6 +222,12 @@ svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stro
       <svg class="g-ic" style="font-size:18px;" viewBox="0 0 24 24"><path d="M10 14l11 -11" /><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg>
       <span>Faxy</span>
     </div>
+    
+    <button class="lo-btn" id="top-lo-btn" onclick="doLogout()">
+      <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M7 12h14l-3 -3m0 6l3 -3" /></svg>
+      Log out
+    </button>
+    
     <button class="pbtn" id="ppbtn">
       <svg class="g-ic" style="font-size:15px;" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0 -18c.5 0 1 .32 1 .8c0 .5 -.4 1 -.5 1.5c-.14 .71 .12 1.44 .67 1.88c.55 .44 1.3 .53 1.94 .24c.48 -.22 1 -.22 1.5 -.22a4.5 4.5 0 0 1 4.5 4.5c0 4.42 -4.03 8 -9 8z" /><circle cx="7.5" cy="10.5" r="1" fill="currentColor" /><circle cx="11.5" cy="7.5" r="1" fill="currentColor" /><circle cx="16.5" cy="9.5" r="1" fill="currentColor" /></svg>
     </button>
@@ -199,10 +267,10 @@ svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stro
     <div class="rchips" id="rchips"></div>
     <div class="dropz" id="dropz">
       <svg class="g-ic" style="font-size:26px; color:var(--acc); display:block; margin:0 auto 4px;" viewBox="0 0 24 24"><path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" /><polyline points="9 15 12 12 15 15" /><line x1="12" y1="12" x2="12" y2="21" /></svg>
-      <div class="dropz-tx">Drag and drop a file here, or click to browse</div>
+      <div class="dropz-tx">Drag and drop files here, or click to browse</div>
       <div class="dropz-fn" id="dropz-fn"></div>
     </div>
-    <input type="file" id="fi" style="display:none" onchange="handleFile(event)">
+    <input type="file" id="fi" style="display:none" multiple onchange="handleFiles(event)">
     <div class="fl" style="margin-bottom:6px">Add or remove recipients</div>
     <div class="scon" id="scon"></div>
     <button class="btn btn-p" onclick="doSend()">
@@ -212,11 +280,17 @@ svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stro
   </div>
   
   <div class="sc active" id="s-login">
-    <div class="sh"><div><div class="sh-t">Welcome to Faxy</div><div class="sh-s">Sign in to continue</div></div></div>
-    <div class="fr"><div class="fl">ID</div><input class="fi" placeholder="Your unique ID" id="li-id"></div>
-    <div class="fr"><div class="fl">Display name</div><input class="fi" placeholder="How others see you" id="li-name"></div>
-    <div class="pill"><span class="pdot"></span>Windows application</div>
-    <button class="btn btn-p" onclick="doLogin()">
+    <div class="sh"><div><div class="sh-t" id="auth-title">Welcome to Faxy</div><div class="sh-s" id="auth-subtitle">Sign in to continue</div></div></div>
+    
+    <div class="pill" onclick="toggleAuthMode()">
+        <span class="pdot"></span><span id="auth-toggle-txt">Need an account? Sign up instead</span>
+    </div>
+    
+    <div class="fr"><div class="fl">ID</div><input class="fi" placeholder="Your unique ID" id="li-id" autocomplete="off"></div>
+    <div class="fr" id="fr-name" style="display:none;"><div class="fl">Display name</div><input class="fi" placeholder="How others see you" id="li-name" autocomplete="off"></div>
+    <div class="fr"><div class="fl">Password</div><input type="password" class="fi" placeholder="Enter your password" id="li-pass" autocomplete="new-password"></div>
+    
+    <button class="btn btn-p" id="auth-btn" onclick="doAuth()">
       <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M20 12h-13" /><path d="M17 9l3 3l-3 3" /></svg>
       Sign in
     </button>
@@ -253,8 +327,8 @@ svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stro
       <div style="width:28px"></div>
     </div>
     <div class="pill"><span class="pdot"></span>Logged in as: <strong id="af-user" style="color:var(--ok);margin-left:3px"></strong></div>
-    <div class="fr"><div class="fl">Friend's Faxy ID</div><input class="fi" placeholder="e.g. JDO-001" id="af-id"></div>
-    <div class="fr"><div class="fl">Display name</div><input class="fi" placeholder="Their display name" id="af-name"></div>
+    <div class="fr"><div class="fl">Friend's Faxy ID</div><input class="fi" placeholder="e.g. JDO-001" id="af-id" autocomplete="off"></div>
+    <div class="fr"><div class="fl">Display name</div><input class="fi" placeholder="Their display name" id="af-name" autocomplete="off"></div>
     <div class="fr">
       <div class="fl">Colour label</div>
       <div class="chips" style="gap:9px;margin-top:6px" id="afc">
@@ -301,6 +375,14 @@ svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stro
     </div>
     <div class="div"></div>
     
+    <div class="fr" style="padding: 10px 14px;">
+        <div class="fl" style="margin-bottom:8px">Background Parallax Intensity</div>
+        <input type="range" id="parallax-slider" min="0" max="5" step="0.1" value="1.5" oninput="updateParallax(this.value)">
+        <div style="font-size:11px; color:var(--t3); text-align:right; margin-top:8px" id="parallax-val">1.5x</div>
+    </div>
+    
+    <div class="div"></div>
+    
     <div class="mi dg" onclick="doLogout()">
       <div class="mi-ic">
         <svg class="g-ic" style="font-size:18px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M7 12h14l-3 -3m0 6l3 -3" /></svg>
@@ -325,22 +407,17 @@ svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stro
 <script>
 const BACKEND_URL = 'http://127.0.0.1:5000';
 
-const contacts=[
-  {name:'Alex Chen',id:'ACH-001',color:'#534AB7'},
-  {name:'Mia Torres',id:'MTO-002',color:'#1D9E75'},
-  {name:'Jordan Lee',id:'JLE-003',color:'#D4537E'},
-  {name:'Sam Rivera',id:'SRI-004',color:'#BA7517'},
-  {name:'Casey Park',id:'CPA-005',color:'#378ADD'},
-];
+// Empty contacts array initially
+const contacts=[];
+
 let loggedIn=false,currentUser='',prev='s-login',accent='#534AB7',dark=false,manual=null;
 let editingFriendIndex=null;
-let sR=new Set(),sFile=null,sFN='';
+let sR=new Set(),sFiles=[];
 const AI={'#534AB7':{l:'#7F77DD',d:'#2d2870'},'#1D9E75':{l:'#5DCAA5',d:'#085041'},'#D85A30':{l:'#F0997B',d:'#712B13'},'#378ADD':{l:'#85B7EB',d:'#0C447C'},'#D4537E':{l:'#ED93B1',d:'#72243E'},'#BA7517':{l:'#EF9F27',d:'#633806'}};
 
-// --- Inactivity Timeout Variables ---
 let idleTimer, warnTimer;
 let idleCountdown = 5;
-const INACTIVITY_LIMIT_MS = 5 * 1000; // 5 seconds for faster testing
+const INACTIVITY_LIMIT_MS = 60 * 60 * 1000;
 
 function h2r(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
 function mx(a,b,t){return a.map((v,i)=>Math.round(v*(1-t)+b[i]*t))}
@@ -354,8 +431,6 @@ function applyTheme(){
   r.style.setProperty('--acc-l',ai.l);
   r.style.setProperty('--acc-d',ai.d);
   r.style.setProperty('--acc-dim',`rgba(${ar},${ag},${ab},.15)`);
-  
-  // Update sent-indicator dynamic variables based on the active accent color
   r.style.setProperty('--acc-96', `rgba(${ar},${ag},${ab},.96)`);
   r.style.setProperty('--acc-22', `rgba(${ar},${ag},${ab},.22)`);
 
@@ -427,51 +502,86 @@ function resetFriendForm(){
   if(btnSubmit) btnSubmit.innerHTML='<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>Add friend';
 }
 
-async function doLogin(){
-  const id=document.getElementById('li-id').value.trim(),name=document.getElementById('li-name').value.trim();
-  if(!id||!name){showT('Please enter both your ID and display name');return}
-  
-  try {
-    const response = await fetch(`${BACKEND_URL}/api/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: id, name: name })
-    });
-    const data = await response.json();
+let authMode = 'login';
+function toggleAuthMode() {
+    authMode = authMode === 'login' ? 'signup' : 'login';
+    document.getElementById('fr-name').style.display = authMode === 'signup' ? 'block' : 'none';
+    document.getElementById('auth-title').textContent = authMode === 'signup' ? 'Create Account' : 'Welcome to Faxy';
+    document.getElementById('auth-subtitle').textContent = authMode === 'signup' ? 'Sign up to continue' : 'Sign in to continue';
+    document.getElementById('auth-toggle-txt').textContent = authMode === 'signup' ? 'Already have an account? Sign in' : 'Need an account? Sign up instead';
+    const btn = document.getElementById('auth-btn');
+    btn.innerHTML = authMode === 'signup' ? 
+        '<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16" /></svg> Sign up' : 
+        '<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M20 12h-13" /><path d="M17 9l3 3l-3 3" /></svg> Sign in';
+}
+
+async function doAuth() {
+    const id = document.getElementById('li-id').value.trim();
+    const pass = document.getElementById('li-pass').value;
+    const name = document.getElementById('li-name').value.trim();
     
-    if(data.status === "success") {
-        loggedIn=true;currentUser=name;
-        ['pb-user','af-user','mn-user'].forEach(x=>document.getElementById(x).textContent=name);
-        document.getElementById('bn').classList.add('vis');
-        renderPB();
-        document.querySelectorAll('.sc').forEach(s=>s.classList.remove('active'));
-        document.getElementById('s-phonebook').classList.add('active');
-        document.getElementById('bn-s-phonebook').classList.add('on');
-        showT(`Quantum Session Active. Welcome, ${name}!`);
-        
-        // Start the inactivity tracker as soon as they log in
-        resetInactivityTimer();
+    if (authMode === 'signup') {
+        if(!id || !name || !pass){showT('Please enter ID, name, and password');return}
+        try {
+            const res = await fetch(`${BACKEND_URL}/api/register`, {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({id, name, password: pass})
+            });
+            const data = await res.json();
+            if(data.status === 'success') {
+                showT('Registration successful! Logging in...');
+                processLoginSuccess(name);
+            } else {
+                showT(data.message || 'Registration failed.');
+            }
+        } catch(e) { console.error(e); showT('Connection Error.'); }
     } else {
-        showT('Registration rejected by crypto backend.');
+        if(!id || !pass){showT('Please enter ID and password');return}
+        try {
+            const res = await fetch(`${BACKEND_URL}/api/login`, {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({id, password: pass})
+            });
+            const data = await res.json();
+            if(data.status === 'success') {
+                showT('Login successful!');
+                processLoginSuccess(data.name);
+            } else {
+                showT(data.message || 'Login failed.');
+            }
+        } catch(e) { console.error(e); showT('Connection Error.'); }
     }
-  } catch (e) {
-     console.error(e);
-     showT('Connection Error: Is your faxy.py server running?');
-  }
+}
+
+function processLoginSuccess(name) {
+    loggedIn=true;currentUser=name;
+    ['pb-user','af-user','mn-user'].forEach(x=>document.getElementById(x).textContent=name);
+    document.getElementById('bn').classList.add('vis');
+    
+    // Un-hide the top-right log out button
+    document.getElementById('top-lo-btn').classList.add('vis');
+    
+    renderPB();
+    document.querySelectorAll('.sc').forEach(s=>s.classList.remove('active'));
+    document.getElementById('s-phonebook').classList.add('active');
+    document.getElementById('bn-s-phonebook').classList.add('on');
+    resetInactivityTimer();
 }
 
 function doLogout(){
   loggedIn=false;
   currentUser='';
   sR.clear();
-  sFile=null;
-  sFN='';
-  document.getElementById('dropz-fn').textContent='';
+  sFiles=[];
+  updateDropzoneText();
+  document.getElementById('li-pass').value='';
   
-  // Clear any active security timers
   clearTimeout(idleTimer);
   clearInterval(warnTimer);
   document.getElementById('t-mod').classList.remove('show');
+  
+  // Hide top-right log out button
+  document.getElementById('top-lo-btn').classList.remove('vis');
   
   document.getElementById('bn').classList.remove('vis');
   document.querySelectorAll('.bb').forEach(b=>b.classList.remove('on'));
@@ -481,28 +591,22 @@ function doLogout(){
   showT('Logged out successfully');
 }
 
-// --- Session Timeout Logic ---
 function resetInactivityTimer() {
   clearTimeout(idleTimer);
   clearInterval(warnTimer);
   if (!loggedIn) return;
-  // Set the timer to trigger the warning modal
   idleTimer = setTimeout(showTimeoutWarning, INACTIVITY_LIMIT_MS);
 }
 
 function showTimeoutWarning() {
   if (!loggedIn) return;
-  
-  // Display the modal and reset countdown to 5
   document.getElementById('t-mod').classList.add('show');
   idleCountdown = 5;
   document.getElementById('t-cnt').textContent = idleCountdown;
   
-  // Start the 5-second countdown
   warnTimer = setInterval(() => {
     idleCountdown--;
     document.getElementById('t-cnt').textContent = idleCountdown;
-    
     if (idleCountdown <= 0) {
       clearInterval(warnTimer);
       document.getElementById('t-mod').classList.remove('show');
@@ -513,17 +617,14 @@ function showTimeoutWarning() {
 }
 
 function stayOn() {
-  // Triggered when user clicks "I'm still here"
   clearInterval(warnTimer);
   document.getElementById('t-mod').classList.remove('show');
   resetInactivityTimer();
 }
 
-// Listen for interactions to reset the inactivity timer globally
 ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach(evt => {
   document.addEventListener(evt, resetInactivityTimer);
 });
-// ------------------------------
 
 function doAddFriend(){
   const id=document.getElementById('af-id').value.trim(),name=document.getElementById('af-name').value.trim();
@@ -546,7 +647,7 @@ function doAddFriend(){
   renderPB();go('s-phonebook');
 }
 
-function openSend(idx){sR=new Set([idx]);sFile=null;sFN='';document.getElementById('dropz-fn').textContent='';renderSend();go('s-transfer')}
+function openSend(idx){sR=new Set([idx]);sFiles=[];updateDropzoneText();renderSend();go('s-transfer')}
 
 function togglePhonebookSearch(){
   const bar=document.getElementById('pb-search');
@@ -593,22 +694,47 @@ function renderSend(){
   });
 }
 
-function handleFile(e){const f=e.target.files[0];if(!f)return;sFile=f;sFN=f.name;document.getElementById('dropz-fn').textContent=f.name}
+function handleFiles(e){
+  const newFiles = Array.from(e.target.files);
+  if(!newFiles.length) return;
+  sFiles = newFiles;
+  updateDropzoneText();
+}
+
+function updateDropzoneText() {
+    const fn = document.getElementById('dropz-fn');
+    if(sFiles.length === 1) {
+        fn.textContent = sFiles[0].name;
+    } else if(sFiles.length > 1) {
+        fn.textContent = `${sFiles.length} files selected`;
+    } else {
+        fn.textContent = '';
+        document.getElementById('fi').value = ''; 
+    }
+}
+
 const dz=document.getElementById('dropz');
 dz.addEventListener('click',()=>document.getElementById('fi').click());
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
 dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
-dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(!f)return;sFile=f;sFN=f.name;document.getElementById('dropz-fn').textContent=f.name});
+dz.addEventListener('drop',e=>{
+    e.preventDefault();
+    dz.classList.remove('over');
+    const newFiles = Array.from(e.dataTransfer.files);
+    if(!newFiles.length) return;
+    sFiles = newFiles;
+    updateDropzoneText();
+});
 
 async function doSend(){
   if(!sR.size){showT('Please select at least one recipient');return}
-  if(!sFile){showT('Please select or drop a file first');return}
+  if(!sFiles || sFiles.length === 0){showT('Please select or drop a file first');return}
   
   const names=[...sR].map(i=>contacts[i].name).join(', ');
   const targetRecipientId = contacts[[...sR][0]].id; 
   
   const formData = new FormData();
-  formData.append('file', sFile);
+  sFiles.forEach(f => formData.append('files', f));
   formData.append('recipient_id', targetRecipientId);
   
   showT("Processing Quantum Encryption...");
@@ -621,12 +747,14 @@ async function doSend(){
     const data = await response.json();
     
     if(data.status === "success") {
-        showSentIndicator(`Sent "${sFN}" via Kyber+AES to ${names}`);
+        const fileString = sFiles.length === 1 ? `"${sFiles[0].name}"` : `${sFiles.length} files`;
+        showSentIndicator(`Sent ${fileString} via Kyber+AES to ${names}`);
+        
         const returnScreen=prev||'s-phonebook';
         setTimeout(()=>go(returnScreen),300);
         
-        sFile = null; sFN = '';
-        document.getElementById('dropz-fn').textContent = '';
+        sFiles = [];
+        updateDropzoneText();
     } else {
         showT('Encryption failure reported by server.');
     }
@@ -648,14 +776,19 @@ function showSentIndicator(message){
 let _tt;
 function showT(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2500)}
 
-// Dialed Down Minimal Parallax
+let parallaxIntensity = 1.5;
+function updateParallax(val) {
+    parallaxIntensity = parseFloat(val);
+    document.getElementById('parallax-val').textContent = parallaxIntensity.toFixed(1) + 'x';
+}
+
 document.addEventListener('mousemove', (e) => {
   const x = (e.clientX / window.innerWidth - 0.5) * 2;
   const y = (e.clientY / window.innerHeight - 0.5) * 2;
   
   const uiRoom = document.getElementById('ui-room');
   if (uiRoom) {
-    uiRoom.style.transform = `rotateX(${y * 1.5}deg) rotateY(${x * -1.5}deg) translateX(${x * 3}px) translateY(${y * 3}px)`;
+    uiRoom.style.transform = `rotateX(${y * parallaxIntensity}deg) rotateY(${x * -parallaxIntensity}deg) translateX(${x * (parallaxIntensity * 2)}px) translateY(${y * (parallaxIntensity * 2)}px)`;
   }
 });
 </script>
