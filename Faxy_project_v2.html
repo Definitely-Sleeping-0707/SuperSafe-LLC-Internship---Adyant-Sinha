@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faxy - PQC Engine</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--acc:#534AB7;--acc-l:#7F77DD;--acc-d:#2d2870;--acc-dim:rgba(83,74,183,.15);--acc-96:rgba(83,74,183,.96);--acc-22:rgba(83,74,183,.22);--bg:#ececec;--bg-alpha:rgba(236,236,236,0.1);--bg-overlay:rgba(255,255,255,0.25);--s1:#f8f8f8;--s2:#e2e2e2;--s3:#d4d4d4;--t1:#111;--t2:#555;--t3:#999;--oh:#f2f2f2;--os:#787878;--ih:#fff;--is:#aaa;--fh:#a0a0a0;--fs:#fff;--bh:#fff;--bs:#a0a0a0;--ok:#0a6640;--ok-bg:rgba(10,102,64,.10);--ok-b:#0a6640}
@@ -18,74 +19,107 @@ body::before {
   background: var(--bg-overlay);
   transition: background 0.3s ease;
   z-index: -1;
+  backdrop-filter: blur(8px);
 }
 
 /* Stretched full screen, removed padding */
 #root{padding:0;margin:0;width:100%;min-height:100vh;display:flex;justify-content:center;align-items:stretch;}
 
 /* Clean, full-screen UI with highly transparent background */
-.inf{width:100%;min-height:100vh;border:none;background:var(--bg-alpha);position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;}
+.inf{width:100%;min-height:100vh;border:none;background:transparent;position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;}
 
 @media (max-width: 760px){
-.sc{padding:18px 16px}
+.sc{inset:10px !important; padding:18px 16px !important;}
 .pp{position:fixed;top:12px;right:12px;width:calc(100% - 24px);max-width:320px}}
 
 .tbar, .wb, .bn { position: relative; z-index: 10; }
-.tbar{background:var(--acc);display:flex;align-items:center;gap:10px;padding:9px 14px}
-.logo{display:flex;align-items:center;gap:8px;flex:1}.logo span{color:#fff;font-size:16px;font-weight:500;letter-spacing:1.2px}
-.pbtn{width:28px;height:28px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:background .15s}.pbtn:hover{background:rgba(255,255,255,.28)}
+.tbar{background:var(--acc);display:flex;align-items:center;gap:10px;padding:12px 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 20;}
+.logo{display:flex;align-items:center;gap:8px;flex:1}.logo span{color:#fff;font-size:16px;font-weight:600;letter-spacing:1px}
+.pbtn{width:32px;height:32px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26); border-radius: 8px; display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:all .2s ease; backdrop-filter: blur(4px);}.pbtn:hover{background:rgba(255,255,255,.28); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.15);}
 
-/* New Top-Right Logout Button */
-.lo-btn{height:28px;padding:0 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);display:none;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:12px;font-weight:500;gap:6px;font-family:inherit;transition:background .15s, border-color .15s;border-radius:3px;}
-.lo-btn:hover{background:rgba(217,64,64,.85);border-color:rgba(255,255,255,.4)}
+/* Top-Right Logout Button */
+.lo-btn{height:32px;padding:0 14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26); border-radius: 8px; display:none;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:13px;font-weight:500;gap:6px;font-family:inherit;transition:all .2s ease;backdrop-filter: blur(4px);}
+.lo-btn:hover{background:rgba(217,64,64,.85);border-color:rgba(255,255,255,.4); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.15);}
 .lo-btn.vis{display:inline-flex}
 
 .wb{position:relative;overflow:hidden;flex:1;max-height:none;}
 
-.sc{position:absolute;inset:0;padding:20px 24px;display:flex;flex-direction:column;opacity:0;transform:translateX(4px);transition:opacity .22s,transform .22s;pointer-events:none;overflow-y:auto;color:var(--t1)}.sc::-webkit-scrollbar{width:4px}.sc::-webkit-scrollbar-thumb{background:var(--t3)}.sc.active{opacity:1;transform:translateX(0);pointer-events:all}
-.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.sh-t{font-size:17px;font-weight:500;color:var(--t1)}.sh-s{font-size:11px;color:var(--t3);margin-top:2px}.shc{text-align:center}
-.sh-search{margin-bottom:14px}.sh-search .fi{width:100%;padding:10px 12px;font-size:14px;border:2px solid;border-top-color:var(--fh);border-left-color:var(--fh);border-bottom-color:var(--fs);border-right-color:var(--fs);background:var(--s1);color:var(--t1);outline:none}.sh-search .fi:focus{border-top-color:var(--acc);border-left-color:var(--acc)}
-.ibtn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);background:var(--s2);border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs);flex-shrink:0}.ibtn:hover{filter:brightness(1.08)}.ibtn:active{border-top-color:var(--bs);border-left-color:var(--bs);border-bottom-color:var(--bh);border-right-color:var(--bh)}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);border:1px solid var(--ok-b);padding:4px 10px;font-size:12px;color:var(--ok);margin-bottom:14px;cursor:pointer;user-select:none;transition:filter .12s}.pill:hover{filter:brightness(.95)}.pdot{width:6px;height:6px;background:var(--ok);flex-shrink:0}
-.fr{margin-bottom:13px}.fl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
-.fi{width:100%;background:var(--s1);border:2px solid;border-top-color:var(--fh);border-left-color:var(--fh);border-bottom-color:var(--fs);border-right-color:var(--fs);padding:9px 12px;color:var(--t1);font-size:14px;outline:none;font-family:inherit}.fi::placeholder{color:var(--t3)}.fi:focus{border-top-color:var(--acc);border-left-color:var(--acc)}
-.chips{display:flex;gap:7px;margin-top:6px}.chip{width:26px;height:26px;cursor:pointer;flex-shrink:0;border:2px solid;border-top-color:rgba(255,255,255,.55);border-left-color:rgba(255,255,255,.55);border-bottom-color:rgba(0,0,0,.3);border-right-color:rgba(0,0,0,.3);transition:transform .1s}.chip:hover{transform:scale(1.1)}.chip.on{border-top-color:rgba(0,0,0,.42);border-left-color:rgba(0,0,0,.42);border-bottom-color:rgba(255,255,255,.5);border-right-color:rgba(255,255,255,.5);outline:2px solid var(--t1)}
-.btn{width:100%;padding:10px 14px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;border:2px solid;text-align:center;transition:filter .12s;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:active{filter:brightness(.93)}
-.btn-p{background:var(--acc);color:#fff;border-top-color:var(--acc-l);border-left-color:var(--acc-l);border-bottom-color:var(--acc-d);border-right-color:var(--acc-d)}.btn-p:hover{background:var(--acc-l)}
-.btn-s{background:var(--s2);color:var(--t1);border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs)}.btn-s:hover{background:var(--s3)}
-.g8{height:8px}.sp{flex:1}
-.cl{display:flex;flex-direction:column;gap:5px;overflow-y:auto;flex:1;min-height:0}.cl::-webkit-scrollbar{width:4px}.cl::-webkit-scrollbar-thumb{background:var(--t3)}
-.cr{display:flex;align-items:center;gap:10px;background:var(--s2);border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs);padding:8px 12px;cursor:pointer;transition:background .12s}.cr:hover{background:var(--s3)}.cr:active{border-top-color:var(--bs);border-left-color:var(--bs);border-bottom-color:var(--bh);border-right-color:var(--bh)}
-.av{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
-.cn{font-size:13px;font-weight:500;color:var(--t1)}.cid{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t3);margin-top:1px}
-.pip{width:10px;height:10px;flex-shrink:0;border:1px solid rgba(0,0,0,.15)}
-.eb{background:var(--s3);color:var(--t2);border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs);padding:4px 10px;font-size:11px;cursor:pointer;margin-left:auto;flex-shrink:0;font-family:inherit;display:inline-flex;align-items:center;gap:5px}.eb:hover{color:var(--acc)}
-.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--t3);font-size:13px;text-align:center}
-.dropz{border:2px dashed var(--acc);background:var(--acc-dim);padding:16px 14px;text-align:center;cursor:pointer;flex-shrink:0;margin-bottom:12px;transition:opacity .15s}.dropz.over{opacity:.65}.dropz-tx{font-size:12px;color:var(--t2);margin-top:4px}.dropz-fn{font-size:12px;color:var(--acc);font-weight:500;margin-top:5px;word-break:break-all}
-.rchips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;min-height:24px}
-.rchip{display:inline-flex;align-items:center;gap:5px;background:var(--acc-dim);border:1px solid var(--acc);padding:3px 7px;font-size:12px;color:var(--acc)}.rx{cursor:pointer;font-size:14px;font-weight:700;line-height:1;margin-left:2px;opacity:.7}.rx:hover{opacity:1}
-.scon{display:flex;flex-direction:column;gap:4px;overflow-y:auto;flex:1;min-height:0;margin-bottom:10px}.scon::-webkit-scrollbar{width:4px}.scon::-webkit-scrollbar-thumb{background:var(--t3)}
-.scr{display:flex;align-items:center;gap:9px;padding:7px 10px;cursor:pointer;background:var(--s2);border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs);transition:background .12s}.scr:hover{background:var(--s3)}.scr.sel{background:var(--acc-dim)}
-.schk{width:16px;height:16px;border:2px solid;border-top-color:var(--fh);border-left-color:var(--fh);border-bottom-color:var(--fs);border-right-color:var(--fs);background:var(--s1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc);font-size:11px}
-.mi{display:flex;align-items:center;gap:13px;padding:10px 14px;background:var(--s2);border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs);cursor:pointer;margin-bottom:6px;transition:background .12s}.mi:hover{background:var(--s3)}.mi:active{border-top-color:var(--bs);border-left-color:var(--bs);border-bottom-color:var(--bh);border-right-color:var(--bh)}
-.mi-ic{width:20px;height:20px;color:var(--t2);flex-shrink:0;display:flex;align-items:center;justify-content:center}.mi-lbl{font-size:14px;font-weight:500;color:var(--t1);flex:1}.mi-sub{font-size:11px;color:var(--t3);margin-top:1px}.mi-chv{color:var(--t3);margin-left:auto;display:flex;align-items:center}
-.mi.dg .mi-ic,.mi.dg .mi-lbl{color:#d94040}
-.div{height:1px;background:var(--is);margin:8px 0}
-.bn{display:none;gap:2px;background:var(--s1);border-top:2px solid var(--is);padding:5px 6px;flex-shrink:0;}.bn.vis{display:flex}
-.bb{flex:1;text-align:center;padding:6px 2px;background:var(--s2);color:var(--t3);cursor:pointer;font-size:10px;border:2px solid;border-top-color:var(--bh);border-left-color:var(--bh);border-bottom-color:var(--bs);border-right-color:var(--bs);font-family:inherit;transition:background .12s,color .12s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.bb.on{background:var(--acc-dim);color:var(--acc);border-top-color:var(--bs);border-left-color:var(--bs);border-bottom-color:var(--bh);border-right-color:var(--bh)}.bb:hover:not(.on){background:var(--s3);color:var(--t2)}
-.pp{position:absolute;top:43px;right:0;background:var(--s1);border:2px solid;border-top-color:var(--ih);border-left-color:var(--ih);border-bottom-color:var(--is);border-right-color:var(--is);padding:14px 16px;width:202px;z-index:60;display:none}.pp.open{display:block}
-.pp-sec{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;display:flex;align-items:center;gap:5px}.pp-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.pp-lbl{font-size:13px;color:var(--t1)}
-.tog{width:36px;height:18px;background:var(--s2);border:2px solid;border-top-color:var(--fh);border-left-color:var(--fh);border-bottom-color:var(--fs);border-right-color:var(--fs);position:relative;cursor:pointer;flex-shrink:0}.tok{position:absolute;top:1px;left:1px;width:12px;height:12px;background:var(--t3);transition:left .15s,background .15s}.tog.on .tok{left:19px;background:var(--acc)}
-.pchips{display:flex;gap:6px;flex-wrap:wrap}.ppc{width:22px;height:22px;cursor:pointer;border:2px solid;border-top-color:rgba(255,255,255,.5);border-left-color:rgba(255,255,255,.5);border-bottom-color:rgba(0,0,0,.25);border-right-color:rgba(0,0,0,.25);transition:transform .1s;flex-shrink:0}.ppc:hover{transform:scale(1.12)}.ppc.on{outline:2px solid var(--t1)}
-.toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--s1);border:2px solid;border-top-color:var(--ih);border-left-color:var(--ih);border-bottom-color:var(--is);border-right-color:var(--is);padding:7px 16px;font-size:13px;color:var(--t1);white-space:nowrap;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Glassmorphic Screens */
+.sc{position:absolute;inset:20px; border-radius: 24px; padding:24px 30px;display:flex;flex-direction:column;opacity:0;transform:translateY(10px) scale(0.98);transition:all .3s cubic-bezier(0.2, 0.8, 0.2, 1);pointer-events:none;overflow-y:auto;color:var(--t1); background: var(--bg-alpha); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 40px rgba(0,0,0,0.08);}
+.sc::-webkit-scrollbar{width:6px}.sc::-webkit-scrollbar-thumb{background:var(--t3); border-radius: 10px;}
+.sc.active{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.sh-t{font-size:20px;font-weight:600;color:var(--t1); letter-spacing: -0.3px;}.sh-s{font-size:13px;color:var(--t3);margin-top:4px}.shc{text-align:center}
 
-/* --- Sent Indicator Dynamic Accent Color --- */
-.sent-indicator{position:absolute;bottom:12px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--acc-96);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 20px 60px var(--acc-22);opacity:0;pointer-events:none;transition:background 0.3s, box-shadow 0.3s, opacity .25s,transform .25s;z-index:90;backdrop-filter:blur(14px)}
+.sh-search{margin-bottom:16px}
+.sh-search .fi{width:100%;padding:12px 16px;font-size:14px; border-radius: 12px; border:1px solid var(--is);background:var(--s1);color:var(--t1);outline:none; transition: all 0.2s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);}.sh-search .fi:focus{border-color:var(--acc); box-shadow: 0 0 0 3px var(--acc-dim);}
+
+.ibtn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);background:var(--s2); border-radius: 10px; border: 1px solid var(--is); flex-shrink:0; transition: all 0.2s ease;}.ibtn:hover{filter:brightness(1.05); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.05);}.ibtn:active{transform: translateY(1px);}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ok-bg); border-radius: 16px; padding:6px 14px;font-size:12px;font-weight: 500;color:var(--ok);margin-bottom:20px;cursor:pointer;user-select:none;transition:filter .12s}.pill:hover{filter:brightness(.95)}.pdot{width:8px;height:8px; border-radius: 50%; background:var(--ok);flex-shrink:0}
+.fr{margin-bottom:16px}.fl{font-size:12px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.fi{width:100%;background:var(--s1); border-radius: 12px; border: 1px solid var(--is); padding:12px 14px;color:var(--t1);font-size:14px;outline:none;font-family:inherit; transition: all 0.2s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);}.fi::placeholder{color:var(--t3)}.fi:focus{border-color:var(--acc); box-shadow: 0 0 0 3px var(--acc-dim);}
+.pass-strength{margin-top:8px;display:none}
+.pass-strength.show{display:block}
+.pass-bar{height:8px;border-radius:999px;background:var(--s2);overflow:hidden;position:relative}
+.pass-bar > span{display:block;height:100%;width:0%;transition:all .2s ease;border-radius:999px}
+.pass-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--t3)}
+.pass-meta strong{font-size:12px}
+
+/* Circular Chips */
+.chips{display:flex;gap:10px;margin-top:8px}.chip{width:32px;height:32px;cursor:pointer;flex-shrink:0; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition:transform .2s ease;}.chip:hover{transform:scale(1.1)}.chip.on{outline:2px solid var(--t1); outline-offset: 3px;}
+
+/* Modern Buttons */
+.btn{width:100%;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit; border-radius: 12px; border:none; text-align:center;transition:all .2s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);}.btn:active{transform: translateY(1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08);}
+.btn-p{background:var(--acc);color:#fff;}.btn-p:hover{background:var(--acc-l); box-shadow: 0 6px 16px var(--acc-dim);}
+.btn-s{background:var(--s2);color:var(--t1); border: 1px solid var(--is);}.btn-s:hover{background:var(--s3);}
+.g8{height:8px}.sp{flex:1}
+.cl{display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;min-height:0; padding-right: 4px;}.cl::-webkit-scrollbar{width:6px}.cl::-webkit-scrollbar-thumb{background:var(--t3); border-radius: 10px;}
+
+/* Sleek Contact Rows */
+.cr{display:flex;align-items:center;gap:12px;background:var(--s2); border-radius: 16px; border: 1px solid var(--is); padding:10px 14px;cursor:pointer;transition:all .2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.03);}.cr:hover{background:var(--s3); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06);}.cr:active{transform: translateY(0);}
+.av{width:38px;height:38px; border-radius: 50%; display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0}
+.cn{font-size:14px;font-weight:600;color:var(--t1)}.cid{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3);margin-top:2px}
+.pip{width:10px;height:10px; border-radius: 50%; flex-shrink:0; box-shadow: 0 0 0 2px var(--s1);}
+.eb{background:var(--s1);color:var(--t2); border-radius: 8px; border: 1px solid var(--is); padding:6px 12px;font-size:12px;font-weight: 500;cursor:pointer;margin-left:auto;flex-shrink:0;font-family:inherit;display:inline-flex;align-items:center;gap:6px; transition: all 0.2s ease;}.eb:hover{color:var(--acc); background: var(--s2);}.eb.remove{color:#d94040;border-color:rgba(217,64,64,.20)}.eb.remove:hover{color:#d94040;background:rgba(217,64,64,.08);border-color:rgba(217,64,64,.30)}
+
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--t3);font-size:14px;text-align:center}
+.dropz{border:2px dashed var(--acc); border-radius: 16px; background:var(--acc-dim);padding:24px 16px;text-align:center;cursor:pointer;flex-shrink:0;margin-bottom:16px;transition:all .2s ease;}.dropz.over{opacity:.7; transform: scale(1.02);}.dropz-tx{font-size:13px;font-weight: 500;color:var(--t2);margin-top:8px}.dropz-fn{font-size:13px;color:var(--acc);font-weight:600;margin-top:6px;word-break:break-all}
+
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:28px}
+.rchip{display:inline-flex;align-items:center;gap:6px;background:var(--acc-dim); border-radius: 12px; border:1px solid var(--acc);padding:4px 10px;font-size:12px;font-weight:600; color:var(--acc)}.rx{cursor:pointer;font-size:16px;font-weight:700;line-height:1;margin-left:4px;opacity:.7; transition: opacity 0.2s;}.rx:hover{opacity:1}
+
+.scon{display:flex;flex-direction:column;gap:6px;overflow-y:auto;flex:1;min-height:0;margin-bottom:12px; padding-right: 4px;}.scon::-webkit-scrollbar{width:6px}.scon::-webkit-scrollbar-thumb{background:var(--t3); border-radius: 10px;}
+.scr{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;background:var(--s2); border-radius: 14px; border: 1px solid var(--is); transition:all .2s ease;}.scr:hover{background:var(--s3); transform: translateY(-1px);}.scr.sel{background:var(--acc-dim); border-color: var(--acc);}
+.schk{width:18px;height:18px; border-radius: 6px; border: 1px solid var(--t3); background:var(--s1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc);font-size:12px; transition: all 0.2s ease;}
+.scr.sel .schk{border-color: var(--acc); background: var(--acc); color: #fff;}
+
+.mi{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--s2); border-radius: 16px; border: 1px solid var(--is); cursor:pointer;margin-bottom:8px;transition:all .2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.02);}.mi:hover{background:var(--s3); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.05);}.mi:active{transform: translateY(0);}
+.mi-ic{width:24px;height:24px;color:var(--t2);flex-shrink:0;display:flex;align-items:center;justify-content:center}.mi-lbl{font-size:15px;font-weight:600;color:var(--t1);flex:1}.mi-sub{font-size:12px;color:var(--t3);margin-top:2px}.mi-chv{color:var(--t3);margin-left:auto;display:flex;align-items:center}
+.mi.dg .mi-ic,.mi.dg .mi-lbl{color:#d94040}
+
+.div{height:1px;background:var(--is);margin:12px 0; opacity: 0.5;}
+.bn{display:none;gap:8px;background:var(--bg-alpha); backdrop-filter: blur(20px); border-top:1px solid rgba(255,255,255,0.2); padding:10px 14px;flex-shrink:0; z-index: 20;}.bn.vis{display:flex}
+.bb{flex:1;text-align:center;padding:10px 4px;background:transparent; color:var(--t3);cursor:pointer;font-size:11px;font-weight:600; border-radius: 14px; border: none; font-family:inherit;transition:all .2s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.bb.on{background:var(--acc-dim);color:var(--acc); box-shadow: inset 0 0 0 1px var(--acc);}.bb:hover:not(.on){background:var(--s2);color:var(--t2)}
+
+/* Glassmorphic Popup Menu */
+.pp{position:absolute;top:54px;right:18px;background:var(--s1); border-radius: 16px; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.15); padding:18px 20px;width:220px;z-index:60;display:none; backdrop-filter: blur(20px);}.pp.open{display:block; animation: fadeIn 0.2s ease forwards;}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.pp-sec{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:6px}.pp-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.pp-lbl{font-size:14px;font-weight:500;color:var(--t1)}
+
+/* Soft Toggle */
+.tog{width:40px;height:22px;background:var(--t3); border-radius: 12px; border:none;position:relative;cursor:pointer;flex-shrink:0; transition: background 0.2s ease;}.tok{position:absolute;top:3px;left:3px;width:16px;height:16px; border-radius: 50%; background:#fff;transition:left .2s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 5px rgba(0,0,0,0.2);}.tog.on{background:var(--acc);}.tog.on .tok{left:21px;}
+
+.pchips{display:flex;gap:10px;flex-wrap:wrap}.ppc{width:28px;height:28px;cursor:pointer; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition:transform .2s ease;flex-shrink:0}.ppc:hover{transform:scale(1.15)}.ppc.on{outline:2px solid var(--t1); outline-offset: 3px;}
+
+/* Modern Toasts */
+.toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--s1); border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 30px rgba(0,0,0,0.15); padding:10px 20px;font-size:14px;font-weight:500;color:var(--t1);white-space:nowrap;z-index:80;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(0.2, 0.8, 0.2, 1); backdrop-filter: blur(12px);}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Sent Indicator */
+.sent-indicator{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--acc-96);color:#fff;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:10px;box-shadow:0 20px 60px var(--acc-22);opacity:0;pointer-events:none;transition:all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);z-index:90;backdrop-filter:blur(16px)}
 .sent-indicator.visible{opacity:1;transform:translateX(-50%) translateY(0)}
 
 svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
 
-/* --- Professional Custom Slider --- */
+/* Modern Range Slider */
 input[type=range] {
   -webkit-appearance: none;
   appearance: none;
@@ -101,7 +135,7 @@ input[type=range]::-webkit-slider-runnable-track {
   cursor: pointer;
   background: var(--s3);
   border-radius: 3px;
-  border: 1px solid var(--bs);
+  border: none;
 }
 input[type=range]::-webkit-slider-thumb {
   height: 20px;
@@ -110,9 +144,9 @@ input[type=range]::-webkit-slider-thumb {
   background: var(--acc);
   cursor: pointer;
   -webkit-appearance: none;
-  margin-top: -8px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-  transition: transform 0.15s ease, filter 0.15s ease;
+  margin-top: -7px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, filter 0.2s ease;
   border: 2px solid #fff;
 }
 input[type=range]::-webkit-slider-thumb:hover {
@@ -125,7 +159,7 @@ input[type=range]::-moz-range-track {
   cursor: pointer;
   background: var(--s3);
   border-radius: 3px;
-  border: 1px solid var(--bs);
+  border: none;
 }
 input[type=range]::-moz-range-thumb {
   height: 20px;
@@ -134,23 +168,24 @@ input[type=range]::-moz-range-thumb {
   background: var(--acc);
   cursor: pointer;
   border: 2px solid #fff;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-  transition: transform 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 input[type=range]::-moz-range-thumb:hover {
   transform: scale(1.2);
   filter: brightness(1.1);
 }
 
-/* --- Session Timeout Modal Styles --- */
-.t-mod{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px)}
+/* Glassmorphic Session Timeout Modal */
+.t-mod{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(8px)}
 .t-mod.show{opacity:1;pointer-events:all}
-.t-box{background:var(--s1);border:2px solid;border-top-color:var(--ih);border-left-color:var(--ih);border-bottom-color:var(--is);border-right-color:var(--is);padding:24px 28px;width:90%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
-.t-ti{font-size:17px;font-weight:600;color:var(--t1);margin-bottom:8px}
-.t-tx{font-size:14px;color:var(--t2);margin-bottom:22px;line-height:1.4}
-.t-cnt{font-size:18px;font-weight:700;color:var(--acc)}
+.t-box{background:var(--s1); border-radius: 24px; border: 1px solid rgba(255,255,255,0.2); padding:32px;width:90%;max-width:360px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.2); transform: translateY(20px) scale(0.95); transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); backdrop-filter: blur(16px);}
+.t-mod.show .t-box{transform: translateY(0) scale(1);}
+.t-ti{font-size:22px;font-weight:700;color:var(--t1);margin-bottom:12px; letter-spacing: -0.5px;}
+.t-tx{font-size:15px;color:var(--t2);margin-bottom:28px;line-height:1.5}
+.t-cnt{font-size:20px;font-weight:700;color:var(--acc)}
 
-/* --- Minimalist 3D Laser Axes --- */
+/* Minimalist 3D Laser Axes */
 #ui-room-scene {
   position: absolute;
   inset: 0;
@@ -219,7 +254,7 @@ input[type=range]::-moz-range-thumb:hover {
 
   <div class="tbar">
     <div class="logo">
-      <svg class="g-ic" style="font-size:18px;" viewBox="0 0 24 24"><path d="M10 14l11 -11" /><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg>
+      <svg class="g-ic" style="font-size:20px;" viewBox="0 0 24 24"><path d="M10 14l11 -11" /><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg>
       <span>Faxy</span>
     </div>
     
@@ -229,15 +264,15 @@ input[type=range]::-moz-range-thumb:hover {
     </button>
     
     <button class="pbtn" id="ppbtn">
-      <svg class="g-ic" style="font-size:15px;" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0 -18c.5 0 1 .32 1 .8c0 .5 -.4 1 -.5 1.5c-.14 .71 .12 1.44 .67 1.88c.55 .44 1.3 .53 1.94 .24c.48 -.22 1 -.22 1.5 -.22a4.5 4.5 0 0 1 4.5 4.5c0 4.42 -4.03 8 -9 8z" /><circle cx="7.5" cy="10.5" r="1" fill="currentColor" /><circle cx="11.5" cy="7.5" r="1" fill="currentColor" /><circle cx="16.5" cy="9.5" r="1" fill="currentColor" /></svg>
+      <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0 -18c.5 0 1 .32 1 .8c0 .5 -.4 1 -.5 1.5c-.14 .71 .12 1.44 .67 1.88c.55 .44 1.3 .53 1.94 .24c.48 -.22 1 -.22 1.5 -.22a4.5 4.5 0 0 1 4.5 4.5c0 4.42 -4.03 8 -9 8z" /><circle cx="7.5" cy="10.5" r="1" fill="currentColor" /><circle cx="11.5" cy="7.5" r="1" fill="currentColor" /><circle cx="16.5" cy="9.5" r="1" fill="currentColor" /></svg>
     </button>
   </div>
   
   <div class="pp" id="pp">
     <div class="pp-sec">Theme</div>
     <div class="pp-row"><span class="pp-lbl">Dark mode</span><div class="tog" id="dtog"><div class="tok"></div></div></div>
-    <div class="pp-sec">
-      <svg class="g-ic" style="font-size:13px;" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a.7 .7 0 0 1 .13 -.24l10.6 -10.6a2.12 2.12 0 0 1 3 3l-10.6 10.6a.7 .7 0 0 1 -.24 .13l-3.8 1.65a.25 .25 0 0 1 -.34 -.34z" /><path d="M15 5l4 4" /></svg>Accent colour
+    <div class="pp-sec" style="margin-top: 10px;">
+      <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a.7 .7 0 0 1 .13 -.24l10.6 -10.6a2.12 2.12 0 0 1 3 3l-10.6 10.6a.7 .7 0 0 1 -.24 .13l-3.8 1.65a.25 .25 0 0 1 -.34 -.34z" /><path d="M15 5l4 4" /></svg>Accent colour
     </div>
     <div class="pchips" id="acchips">
       <div class="ppc on" style="background:#534AB7" data-m="#534AB7" data-l="#7F77DD" data-d="#2d2870"></div>
@@ -252,35 +287,35 @@ input[type=range]::-moz-range-thumb:hover {
   <div class="wb">
   <div class="toast" id="toast"></div>
   <div class="sent-indicator" id="sent-indicator">
-    <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>
+    <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>
     <span id="sent-text">File sent successfully</span>
   </div>
   
   <div class="sc" id="s-transfer">
-    <div class="sh" style="margin-bottom:10px">
+    <div class="sh" style="margin-bottom:14px">
       <div><div class="sh-t">File transfer</div><div class="sh-s" id="snd-sub">Select recipients and drop a file</div></div>
       <div class="ibtn" onclick="navBack()">
-        <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
+        <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
       </div>
     </div>
-    <div class="fl" style="margin-bottom:6px">Recipients</div>
+    <div class="fl" style="margin-bottom:8px">Recipients</div>
     <div class="rchips" id="rchips"></div>
     <div class="dropz" id="dropz">
-      <svg class="g-ic" style="font-size:26px; color:var(--acc); display:block; margin:0 auto 4px;" viewBox="0 0 24 24"><path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" /><polyline points="9 15 12 12 15 15" /><line x1="12" y1="12" x2="12" y2="21" /></svg>
+      <svg class="g-ic" style="font-size:32px; color:var(--acc); display:block; margin:0 auto 8px;" viewBox="0 0 24 24"><path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" /><polyline points="9 15 12 12 15 15" /><line x1="12" y1="12" x2="12" y2="21" /></svg>
       <div class="dropz-tx">Drag and drop files here, or click to browse</div>
       <div class="dropz-fn" id="dropz-fn"></div>
     </div>
     <input type="file" id="fi" style="display:none" multiple onchange="handleFiles(event)">
-    <div class="fl" style="margin-bottom:6px">Add or remove recipients</div>
+    <div class="fl" style="margin-bottom:8px; margin-top: 4px;">Add or remove recipients</div>
     <div class="scon" id="scon"></div>
-    <button class="btn btn-p" onclick="doSend()">
-      <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M10 14l11 -11" /><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg>
-      Send
+    <button class="btn btn-p" style="margin-top: 8px;" onclick="doSend()">
+      <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M10 14l11 -11" /><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg>
+      Send securely
     </button>
   </div>
   
   <div class="sc active" id="s-login">
-    <div class="sh"><div><div class="sh-t" id="auth-title">Welcome to Faxy</div><div class="sh-s" id="auth-subtitle">Sign in to continue</div></div></div>
+    <div class="sh" style="margin-bottom: 30px;"><div><div class="sh-t" id="auth-title" style="font-size: 24px;">Welcome to Faxy</div><div class="sh-s" id="auth-subtitle" style="font-size: 14px;">Sign in to continue</div></div></div>
     
     <div class="pill" onclick="toggleAuthMode()">
         <span class="pdot"></span><span id="auth-toggle-txt">Need an account? Sign up instead</span>
@@ -288,10 +323,15 @@ input[type=range]::-moz-range-thumb:hover {
     
     <div class="fr"><div class="fl">ID</div><input class="fi" placeholder="Your unique ID" id="li-id" autocomplete="off"></div>
     <div class="fr" id="fr-name" style="display:none;"><div class="fl">Display name</div><input class="fi" placeholder="How others see you" id="li-name" autocomplete="off"></div>
-    <div class="fr"><div class="fl">Password</div><input type="password" class="fi" placeholder="Enter your password" id="li-pass" autocomplete="new-password"></div>
+    <div class="fr"><div class="fl">Password</div><input type="password" class="fi" placeholder="Enter your password" id="li-pass" autocomplete="new-password" oninput="updatePasswordStrength(this.value)"></div>
+    <div class="pass-strength" id="pass-strength" style="display:none">
+      <div class="pass-bar"><span id="pass-strength-bar"></span></div>
+      <div class="pass-meta"><span id="pass-strength-text">Start typing</span><strong id="pass-strength-label">—</strong></div>
+    </div>
     
-    <button class="btn btn-p" id="auth-btn" onclick="doAuth()">
-      <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M20 12h-13" /><path d="M17 9l3 3l-3 3" /></svg>
+    <div style="flex: 1;"></div>
+    <button class="btn btn-p" id="auth-btn" style="margin-top: 20px; padding: 14px 16px; font-size: 15px;" onclick="doAuth()">
+      <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M20 12h-13" /><path d="M17 9l3 3l-3 3" /></svg>
       Sign in
     </button>
   </div>
@@ -299,21 +339,21 @@ input[type=range]::-moz-range-thumb:hover {
   <div class="sc" id="s-phonebook">
     <div class="sh">
       <div><div class="sh-t">Phone book</div><div class="sh-s" id="pb-sub">—</div></div>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:8px">
         <div class="ibtn" onclick="togglePhonebookSearch()">
-          <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><line x1="21" y1="21" x2="15" y2="15" /></svg>
+          <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><line x1="21" y1="21" x2="15" y2="15" /></svg>
         </div>
         <div class="ibtn" onclick="go('s-menu')">
-          <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg>
+          <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg>
         </div>
       </div>
     </div>
-    <div class="pill"><span class="pdot"></span>Logged in as: <strong id="pb-user" style="color:var(--ok);margin-left:3px"></strong></div>
+    <div class="pill"><span class="pdot"></span>Logged in as: <strong id="pb-user" style="color:var(--ok);margin-left:4px"></strong></div>
     <div class="sh-search" id="pb-search" hidden><input class="fi" type="search" id="pb-filter" placeholder="Search friends or IDs" oninput="updatePhonebookSearch(this.value)"></div>
     <div class="cl" id="cl-a"></div>
     <div class="g8"></div>
-    <button class="btn btn-p" onclick="go('s-addfriend')">
-      <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>
+    <button class="btn btn-p" style="margin-top: 10px;" onclick="go('s-addfriend')">
+      <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>
       Add a friend
     </button>
   </div>
@@ -321,28 +361,28 @@ input[type=range]::-moz-range-thumb:hover {
   <div class="sc" id="s-addfriend">
     <div class="sh">
       <div class="ibtn" onclick="navBack()">
-        <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><line x1="5" y1="12" x2="11" y2="18" /><line x1="5" y1="12" x2="11" y2="6" /></svg>
+        <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><line x1="5" y1="12" x2="11" y2="18" /><line x1="5" y1="12" x2="11" y2="6" /></svg>
       </div>
       <div class="shc"><div class="sh-t">Add a friend</div><div class="sh-s">Connect with someone on Faxy</div></div>
-      <div style="width:28px"></div>
+      <div style="width:32px"></div>
     </div>
-    <div class="pill"><span class="pdot"></span>Logged in as: <strong id="af-user" style="color:var(--ok);margin-left:3px"></strong></div>
+    <div class="pill"><span class="pdot"></span>Logged in as: <strong id="af-user" style="color:var(--ok);margin-left:4px"></strong></div>
     <div class="fr"><div class="fl">Friend's Faxy ID</div><input class="fi" placeholder="e.g. JDO-001" id="af-id" autocomplete="off"></div>
     <div class="fr"><div class="fl">Display name</div><input class="fi" placeholder="Their display name" id="af-name" autocomplete="off"></div>
     <div class="fr">
       <div class="fl">Colour label</div>
-      <div class="chips" style="gap:9px;margin-top:6px" id="afc">
-        <div class="chip on" style="background:#534AB7;width:30px;height:30px" data-color="#534AB7" onclick="pickChip(this,'afc')"></div>
-        <div class="chip" style="background:#1D9E75;width:30px;height:30px" data-color="#1D9E75" onclick="pickChip(this,'afc')"></div>
-        <div class="chip" style="background:#D85A30;width:30px;height:30px" data-color="#D85A30" onclick="pickChip(this,'afc')"></div>
-        <div class="chip" style="background:#378ADD;width:30px;height:30px" data-color="#378ADD" onclick="pickChip(this,'afc')"></div>
-        <div class="chip" style="background:#D4537E;width:30px;height:30px" data-color="#D4537E" onclick="pickChip(this,'afc')"></div>
-        <div class="chip" style="background:#BA7517;width:30px;height:30px" data-color="#BA7517" onclick="pickChip(this,'afc')"></div>
+      <div class="chips" style="gap:12px;margin-top:10px" id="afc">
+        <div class="chip on" style="background:#534AB7;width:34px;height:34px" data-color="#534AB7" onclick="pickChip(this,'afc')"></div>
+        <div class="chip" style="background:#1D9E75;width:34px;height:34px" data-color="#1D9E75" onclick="pickChip(this,'afc')"></div>
+        <div class="chip" style="background:#D85A30;width:34px;height:34px" data-color="#D85A30" onclick="pickChip(this,'afc')"></div>
+        <div class="chip" style="background:#378ADD;width:34px;height:34px" data-color="#378ADD" onclick="pickChip(this,'afc')"></div>
+        <div class="chip" style="background:#D4537E;width:34px;height:34px" data-color="#D4537E" onclick="pickChip(this,'afc')"></div>
+        <div class="chip" style="background:#BA7517;width:34px;height:34px" data-color="#BA7517" onclick="pickChip(this,'afc')"></div>
       </div>
     </div>
     <div class="sp"></div>
-    <button class="btn btn-p" id="af-submit" style="margin-bottom:8px" onclick="doAddFriend()">
-      <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>
+    <button class="btn btn-p" id="af-submit" style="margin-bottom:12px" onclick="doAddFriend()">
+      <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>
       Add friend
     </button>
     <button class="btn btn-s" onclick="navBack()">Cancel</button>
@@ -351,54 +391,54 @@ input[type=range]::-moz-range-thumb:hover {
   <div class="sc" id="s-menu">
     <div class="sh">
       <div class="ibtn" onclick="go('s-phonebook')">
-        <svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><line x1="5" y1="12" x2="11" y2="18" /><line x1="5" y1="12" x2="11" y2="6" /></svg>
+        <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><line x1="5" y1="12" x2="11" y2="18" /><line x1="5" y1="12" x2="11" y2="6" /></svg>
       </div>
       <div class="shc"><div class="sh-t">Menu</div><div class="sh-s">Manage your account</div></div>
-      <div style="width:28px"></div>
+      <div style="width:32px"></div>
     </div>
-    <div class="pill"><span class="pdot"></span>Logged in as: <strong id="mn-user" style="color:var(--ok);margin-left:3px"></strong></div>
+    <div class="pill"><span class="pdot"></span>Logged in as: <strong id="mn-user" style="color:var(--ok);margin-left:4px"></strong></div>
     
     <div class="mi" onclick="go('s-phonebook')">
       <div class="mi-ic">
-        <svg class="g-ic" style="font-size:18px;" viewBox="0 0 24 24"><path d="M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2z" /><path d="M10 16h6" /><path d="M13 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M4 8h3" /><path d="M4 12h3" /><path d="M4 16h3" /></svg>
+        <svg class="g-ic" style="font-size:20px;" viewBox="0 0 24 24"><path d="M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2z" /><path d="M10 16h6" /><path d="M13 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M4 8h3" /><path d="M4 12h3" /><path d="M4 16h3" /></svg>
       </div>
       <div><div class="mi-lbl">Phone book</div><div class="mi-sub">View and manage your contacts</div></div>
-      <div class="mi-chv"><svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18" /></svg></div>
+      <div class="mi-chv"><svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18" /></svg></div>
     </div>
     
     <div class="mi" onclick="go('s-addfriend')">
       <div class="mi-ic">
-        <svg class="g-ic" style="font-size:18px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>
+        <svg class="g-ic" style="font-size:20px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>
       </div>
       <div><div class="mi-lbl">Add a friend</div><div class="mi-sub">Connect with someone new on Faxy</div></div>
-      <div class="mi-chv"><svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18" /></svg></div>
+      <div class="mi-chv"><svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18" /></svg></div>
     </div>
     <div class="div"></div>
     
     <div class="fr" style="padding: 10px 14px;">
-        <div class="fl" style="margin-bottom:8px">Background Parallax Intensity</div>
+        <div class="fl" style="margin-bottom:12px">Background Parallax Intensity</div>
         <input type="range" id="parallax-slider" min="0" max="5" step="0.1" value="1.5" oninput="updateParallax(this.value)">
-        <div style="font-size:11px; color:var(--t3); text-align:right; margin-top:8px" id="parallax-val">1.5x</div>
+        <div style="font-size:12px; font-weight:600; color:var(--t3); text-align:right; margin-top:10px" id="parallax-val">1.5x</div>
     </div>
     
     <div class="div"></div>
     
     <div class="mi dg" onclick="doLogout()">
       <div class="mi-ic">
-        <svg class="g-ic" style="font-size:18px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M7 12h14l-3 -3m0 6l3 -3" /></svg>
+        <svg class="g-ic" style="font-size:20px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M7 12h14l-3 -3m0 6l3 -3" /></svg>
       </div>
       <div><div class="mi-lbl">Log out</div><div class="mi-sub" style="color:var(--t3)">End your current session</div></div>
     </div>
   </div>
   </div><div class="bn" id="bn">
     <div class="bb on" id="bn-s-phonebook" onclick="go('s-phonebook')">
-      <svg class="g-ic" style="font-size:15px; margin-bottom:2px;" viewBox="0 0 24 24"><path d="M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2z" /><path d="M10 16h6" /><path d="M13 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M4 8h3" /><path d="M4 12h3" /><path d="M4 16h3" /></svg>Phone book
+      <svg class="g-ic" style="font-size:18px; margin-bottom:4px;" viewBox="0 0 24 24"><path d="M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2z" /><path d="M10 16h6" /><path d="M13 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M4 8h3" /><path d="M4 12h3" /><path d="M4 16h3" /></svg>Phone book
     </div>
     <div class="bb" id="bn-s-addfriend" onclick="go('s-addfriend')">
-      <svg class="g-ic" style="font-size:15px; margin-bottom:2px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>Add friend
+      <svg class="g-ic" style="font-size:18px; margin-bottom:4px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>Add friend
     </div>
     <div class="bb" id="bn-s-menu" onclick="go('s-menu')">
-      <svg class="g-ic" style="font-size:15px; margin-bottom:2px;" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg>Menu
+      <svg class="g-ic" style="font-size:18px; margin-bottom:4px;" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg>Menu
     </div>
   </div>
 </div>
@@ -437,21 +477,21 @@ function applyTheme(){
   if(dark){
     const bgD = mx(a,B,.87);
     r.style.setProperty('--bg',r2h(bgD));
-    r.style.setProperty('--bg-alpha',`rgba(${bgD[0]},${bgD[1]},${bgD[2]},0.1)`);
-    r.style.setProperty('--bg-overlay',`rgba(${bgD[0]},${bgD[1]},${bgD[2]},0.85)`); 
+    r.style.setProperty('--bg-alpha',`rgba(${bgD[0]},${bgD[1]},${bgD[2]},0.35)`);
+    r.style.setProperty('--bg-overlay',`rgba(15,15,20,0.85)`); 
     r.style.setProperty('--s1',r2h(mx(a,B,.80)));r.style.setProperty('--s2',r2h(mx(a,B,.74)));r.style.setProperty('--s3',r2h(mx(a,B,.67)));
     r.style.setProperty('--t1',r2h(mx(a,W,.88)));r.style.setProperty('--t2',r2h(mx(a,W,.60)));r.style.setProperty('--t3',r2h(mx(a,W,.35)));
-    r.style.setProperty('--oh',r2h(mx(a,B,.64)));r.style.setProperty('--os',r2h(mx(a,B,.96)));r.style.setProperty('--ih',r2h(mx(a,B,.69)));r.style.setProperty('--is',r2h(mx(a,B,.92)));
+    r.style.setProperty('--oh',r2h(mx(a,B,.64)));r.style.setProperty('--os',r2h(mx(a,B,.96)));r.style.setProperty('--ih',r2h(mx(a,B,.69)));r.style.setProperty('--is',`rgba(255,255,255,0.1)`);
     r.style.setProperty('--fh',r2h(mx(a,B,.92)));r.style.setProperty('--fs',r2h(mx(a,B,.69)));r.style.setProperty('--bh',r2h(mx(a,B,.69)));r.style.setProperty('--bs',r2h(mx(a,B,.92)));
     r.style.setProperty('--ok','#1D9E75');r.style.setProperty('--ok-bg','rgba(29,158,117,.14)');r.style.setProperty('--ok-b','#1D9E75');
   }else{
     const bgL = mx(a,W,.85); 
     r.style.setProperty('--bg',r2h(bgL));
-    r.style.setProperty('--bg-alpha',`rgba(${bgL[0]},${bgL[1]},${bgL[2]},0.1)`);
-    r.style.setProperty('--bg-overlay',`rgba(${bgL[0]},${bgL[1]},${bgL[2]},0.75)`); 
-    r.style.setProperty('--s1',r2h(mx(a,W,.91)));r.style.setProperty('--s2',r2h(mx(a,W,.83)));r.style.setProperty('--s3',r2h(mx(a,W,.75)));
+    r.style.setProperty('--bg-alpha',`rgba(255,255,255,0.65)`);
+    r.style.setProperty('--bg-overlay',`rgba(240,240,245,0.7)`); 
+    r.style.setProperty('--s1',r2h(mx(a,W,.98)));r.style.setProperty('--s2',r2h(mx(a,W,.93)));r.style.setProperty('--s3',r2h(mx(a,W,.85)));
     r.style.setProperty('--t1',r2h(mx(a,B,.88)));r.style.setProperty('--t2',r2h(mx(a,B,.58)));r.style.setProperty('--t3',r2h(mx(a,B,.36)));
-    r.style.setProperty('--oh',r2h(mx(a,W,.94)));r.style.setProperty('--os',r2h(mx(a,W,.62)));r.style.setProperty('--ih',r2h(mx(a,W,.98)));r.style.setProperty('--is',r2h(mx(a,W,.72)));
+    r.style.setProperty('--oh',r2h(mx(a,W,.94)));r.style.setProperty('--os',r2h(mx(a,W,.62)));r.style.setProperty('--ih',r2h(mx(a,W,.98)));r.style.setProperty('--is',`rgba(0,0,0,0.08)`);
     r.style.setProperty('--fh',r2h(mx(a,W,.65)));r.style.setProperty('--fs',r2h(mx(a,W,.98)));r.style.setProperty('--bh',r2h(mx(a,W,.98)));r.style.setProperty('--bs',r2h(mx(a,W,.65)));
     r.style.setProperty('--ok','#0a6640');r.style.setProperty('--ok-bg','rgba(10,102,64,.10)');r.style.setProperty('--ok-b','#0a6640');
   }
@@ -472,14 +512,15 @@ function renderPB(list=contacts){
   const el=document.getElementById('cl-a');if(!el)return;
   document.getElementById('pb-sub').textContent=`${list.length} contact${list.length!==1?'s':''}`;
   if(!list.length){
-    el.innerHTML='<div class="empty"><svg class="g-ic" style="font-size:32px;opacity:.35;margin-bottom:4px;" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0 -4 -4h-4a4 4 0 0 0 -4 4v2" /><circle cx="8" cy="7" r="4" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><span>No contacts match your search.</span></div>';
+    el.innerHTML='<div class="empty"><svg class="g-ic" style="font-size:36px;opacity:.35;margin-bottom:8px;" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0 -4 -4h-4a4 4 0 0 0 -4 4v2" /><circle cx="8" cy="7" r="4" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><span>No contacts match your search.</span></div>';
     return
   }
   el.innerHTML='';
-  list.forEach((c,i)=>{
+  list.forEach((c)=>{
+    const actualIndex=contacts.findIndex(contact=>contact.id===c.id);
     const d=document.createElement('div');d.className='cr';
-    d.innerHTML=`<div class="av" style="background:${c.color}22;color:${c.color}">${ini(c.name)}</div><div style="flex:1;min-width:0"><div class="cn">${c.name}</div><div class="cid"><span class="pip" style="background:${c.color}"></span>${c.id}</div></div><button class="eb" onclick="event.stopPropagation();openEditFriend(${i})"><svg class="g-ic" style="font-size:12px;" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" /><line x1="13.5" y1="6.5" x2="17.5" y2="10.5" /></svg>Edit</button>`;
-    d.addEventListener('click',()=>openSend(i));el.appendChild(d);
+    d.innerHTML=`<div class="av" style="background:${c.color}22;color:${c.color}">${ini(c.name)}</div><div style="flex:1;min-width:0"><div class="cn">${c.name}</div><div class="cid"><span class="pip" style="background:${c.color}"></span>${c.id}</div></div><div style="display:flex;gap:8px;margin-left:auto"><button class="eb" onclick="event.stopPropagation();openEditFriend(${actualIndex})"><svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" /><line x1="13.5" y1="6.5" x2="17.5" y2="10.5" /></svg>Edit</button><button class="eb remove" onclick="event.stopPropagation();removeFriend(${actualIndex})"><svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7" /><line x1="9" y1="7" x2="9" y2="19" /><line x1="15" y1="7" x2="15" y2="19" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M5 7l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -13" /></svg>Remove</button></div>`;
+    d.addEventListener('click',()=>openSend(actualIndex));el.appendChild(d);
   });
 }
 
@@ -499,7 +540,7 @@ function resetFriendForm(){
   editingFriendIndex=null;document.getElementById('af-id').value='';document.getElementById('af-name').value='';document.querySelectorAll('#afc .chip').forEach(c=>c.classList.remove('on'));
   const first=document.querySelector('#afc .chip');if(first)first.classList.add('on');
   const btnSubmit = document.getElementById('af-submit');
-  if(btnSubmit) btnSubmit.innerHTML='<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>Add friend';
+  if(btnSubmit) btnSubmit.innerHTML='<svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>Add friend';
 }
 
 let authMode = 'login';
@@ -511,8 +552,68 @@ function toggleAuthMode() {
     document.getElementById('auth-toggle-txt').textContent = authMode === 'signup' ? 'Already have an account? Sign in' : 'Need an account? Sign up instead';
     const btn = document.getElementById('auth-btn');
     btn.innerHTML = authMode === 'signup' ? 
-        '<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16" /></svg> Sign up' : 
-        '<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M20 12h-13" /><path d="M17 9l3 3l-3 3" /></svg> Sign in';
+        '<svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16" /></svg> Sign up' : 
+        '<svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M20 12h-13" /><path d="M17 9l3 3l-3 3" /></svg> Sign in';
+    updatePasswordStrength(document.getElementById('li-pass').value);
+}
+
+const passwordInput = document.getElementById('li-pass');
+if (passwordInput) {
+    passwordInput.addEventListener('input', (e) => updatePasswordStrength(e.target.value));
+}
+
+function updatePasswordStrength(password) {
+    const panel = document.getElementById('pass-strength');
+    const bar = document.getElementById('pass-strength-bar');
+    const text = document.getElementById('pass-strength-text');
+    const label = document.getElementById('pass-strength-label');
+    if(!panel || !bar || !text || !label) return;
+
+    if(!password) {
+        panel.classList.toggle('show', authMode === 'signup');
+        bar.style.width = authMode === 'signup' ? '12%' : '0%';
+        bar.style.background = authMode === 'signup' ? '#7F77DD' : 'var(--s3)';
+        text.textContent = authMode === 'signup' ? 'Start typing' : 'Start typing';
+        label.textContent = authMode === 'signup' ? 'Use 8+ characters' : '—';
+        return;
+    }
+
+    if(authMode !== 'signup') {
+        panel.classList.remove('show');
+        return;
+    }
+
+    let score = 0;
+    if(password.length >= 8) score += 1;
+    if(password.length >= 12) score += 1;
+    if(/[A-Z]/.test(password)) score += 1;
+    if(/[0-9]/.test(password)) score += 1;
+    if(/[^A-Za-z0-9]/.test(password)) score += 1;
+
+    const width = Math.min(100, score * 20);
+    let state = 'Weak';
+    let color = '#d94040';
+    let textLabel = 'Too weak';
+
+    if(score >= 4) {
+        state = 'Strong';
+        color = '#0a6640';
+        textLabel = 'Great job';
+    } else if(score >= 3) {
+        state = 'Good';
+        color = '#BA7517';
+        textLabel = 'Solid option';
+    } else if(score >= 2) {
+        state = 'Fair';
+        color = '#378ADD';
+        textLabel = 'Add more complexity';
+    }
+
+    panel.classList.add('show');
+    bar.style.width = `${width}%`;
+    bar.style.background = color;
+    text.textContent = `${state} password`; 
+    label.textContent = textLabel;
 }
 
 async function doAuth() {
@@ -522,6 +623,20 @@ async function doAuth() {
     
     if (authMode === 'signup') {
         if(!id || !name || !pass){showT('Please enter ID, name, and password');return}
+        
+        // Ensure the password meets the strength criteria before submitting
+        let score = 0;
+        if(pass.length >= 8) score += 1;
+        if(pass.length >= 12) score += 1;
+        if(/[A-Z]/.test(pass)) score += 1;
+        if(/[0-9]/.test(pass)) score += 1;
+        if(/[^A-Za-z0-9]/.test(pass)) score += 1;
+
+        if (score < 3) {
+            showT('Password too weak! Please add numbers, uppercase letters, or symbols.');
+            return;
+        }
+
         try {
             const res = await fetch(`${BACKEND_URL}/api/register`, {
                 method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -635,7 +750,7 @@ function doAddFriend(){
     if(contacts.some((c,i)=>c.id===id && i!==editingFriendIndex)){showT('A contact with that ID already exists');return}
     contacts[editingFriendIndex]={name,id,color};
     const label=document.getElementById('af-submit');
-    if(label)label.innerHTML='<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>Add friend';
+    if(label)label.innerHTML='<svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 11h6" /><path d="M19 8v6" /></svg>Add friend';
     editingFriendIndex=null;
     showT(`${name} updated successfully`);
   } else {
@@ -676,8 +791,31 @@ function openEditFriend(idx){
   document.getElementById('af-name').value=c.name;
   document.querySelectorAll('#afc .chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.color===c.color));
   const label=document.getElementById('af-submit');
-  if(label) label.innerHTML='<svg class="g-ic" style="font-size:14px;" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" /><line x1="13.5" y1="6.5" x2="17.5" y2="10.5" /></svg>Save changes';
+  if(label) label.innerHTML='<svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" /><line x1="13.5" y1="6.5" x2="17.5" y2="10.5" /></svg>Save changes';
   go('s-addfriend');
+}
+
+function removeFriend(idx){
+  const c=contacts[idx];
+  if(!c) return;
+  const confirmed=window.confirm(`Remove ${c.name} (${c.id}) from your phone book?`);
+  if(!confirmed) return;
+
+  contacts.splice(idx,1);
+
+  if(editingFriendIndex!==null){
+    if(editingFriendIndex===idx){
+      editingFriendIndex=null;
+      resetFriendForm();
+    } else if(editingFriendIndex>idx){
+      editingFriendIndex-=1;
+    }
+  }
+
+  sR=new Set([...sR].filter(i=>i!==idx).map(i=>i>idx?i-1:i));
+  renderPB();
+  renderSend();
+  showT(`${c.name} removed from your phone book`);
 }
 
 function toggleR(idx){if(sR.has(idx))sR.delete(idx);else sR.add(idx);renderSend()}
@@ -689,7 +827,7 @@ function renderSend(){
   const sc=document.getElementById('scon');sc.innerHTML='';
   contacts.forEach((c,i)=>{
     const sel=sR.has(i),row=document.createElement('div');row.className='scr'+(sel?' sel':'');
-    row.innerHTML=`<div class="schk">${sel?'<svg class="g-ic" style="font-size:11px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>':''}</div><div class="av" style="background:${c.color}22;color:${c.color};width:28px;height:28px;font-size:11px;flex-shrink:0">${ini(c.name)}</div><div><div class="cn" style="font-size:12px">${c.name}</div><div class="cid" style="font-size:10px">${c.id}</div></div>`;
+    row.innerHTML=`<div class="schk">${sel?'<svg class="g-ic" style="font-size:12px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>':''}</div><div class="av" style="background:${c.color}22;color:${c.color};width:32px;height:32px;font-size:12px;flex-shrink:0">${ini(c.name)}</div><div><div class="cn" style="font-size:14px">${c.name}</div><div class="cid" style="font-size:11px">${c.id}</div></div>`;
     row.addEventListener('click',()=>toggleR(i));sc.appendChild(row);
   });
 }
