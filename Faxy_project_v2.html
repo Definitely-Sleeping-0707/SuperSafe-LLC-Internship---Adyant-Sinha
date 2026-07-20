@@ -8,10 +8,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--acc:#534AB7;--acc-l:#7F77DD;--acc-d:#2d2870;--acc-dim:rgba(83,74,183,.15);--acc-96:rgba(83,74,183,.96);--acc-22:rgba(83,74,183,.22);--bg:#ececec;--bg-alpha:rgba(236,236,236,0.1);--bg-overlay:rgba(255,255,255,0.25);--s1:#f8f8f8;--s2:#e2e2e2;--s3:#d4d4d4;--t1:#111;--t2:#555;--t3:#999;--oh:#f2f2f2;--os:#787878;--ih:#fff;--is:#aaa;--fh:#a0a0a0;--fs:#fff;--bh:#fff;--bs:#a0a0a0;--ok:#0a6640;--ok-bg:rgba(10,102,64,.10);--ok-b:#0a6640}
 
-/* Background Image Settings */
 html,body{width:100%;min-height:100%;margin:0;padding:0;background-image:url('/faxy_bg.png');background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat;font-family:'Segoe UI',system-ui,sans-serif;background-color:var(--bg)}
 
-/* Dynamic overlay */
 body::before {
   content: '';
   position: fixed;
@@ -22,10 +20,8 @@ body::before {
   backdrop-filter: blur(8px);
 }
 
-/* Stretched full screen, removed padding */
 #root{padding:0;margin:0;width:100%;min-height:100vh;display:flex;justify-content:center;align-items:stretch;}
 
-/* Clean, full-screen UI with highly transparent background */
 .inf{width:100%;min-height:100vh;border:none;background:transparent;position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;}
 
 @media (max-width: 760px){
@@ -37,14 +33,12 @@ body::before {
 .logo{display:flex;align-items:center;gap:8px;flex:1}.logo span{color:#fff;font-size:16px;font-weight:600;letter-spacing:1px}
 .pbtn{width:32px;height:32px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26); border-radius: 8px; display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:all .2s ease; backdrop-filter: blur(4px);}.pbtn:hover{background:rgba(255,255,255,.28); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.15);}
 
-/* Top-Right Logout Button */
 .lo-btn{height:32px;padding:0 14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26); border-radius: 8px; display:none;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:13px;font-weight:500;gap:6px;font-family:inherit;transition:all .2s ease;backdrop-filter: blur(4px);}
 .lo-btn:hover{background:rgba(217,64,64,.85);border-color:rgba(255,255,255,.4); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.15);}
 .lo-btn.vis{display:inline-flex}
 
 .wb{position:relative;overflow:hidden;flex:1;max-height:none;}
 
-/* Glassmorphic Screens */
 .sc{position:absolute;inset:20px; border-radius: 24px; padding:24px 30px;display:flex;flex-direction:column;opacity:0;transform:translateY(10px) scale(0.98);transition:all .3s cubic-bezier(0.2, 0.8, 0.2, 1);pointer-events:none;overflow-y:auto;color:var(--t1); background: var(--bg-alpha); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 40px rgba(0,0,0,0.08);}
 .sc::-webkit-scrollbar{width:6px}.sc::-webkit-scrollbar-thumb{background:var(--t3); border-radius: 10px;}
 .sc.active{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
@@ -64,17 +58,20 @@ body::before {
 .pass-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--t3)}
 .pass-meta strong{font-size:12px}
 
-/* Circular Chips */
+.pass-reqs{margin-top:12px;font-size:11px;color:var(--t3);display:flex;flex-direction:column;gap:6px;}
+.req-item{display:flex;align-items:center;transition:color 0.2s;}
+.req-item.met{color:var(--ok);}
+.req-item svg{opacity:0.3;transition:all 0.2s;}
+.req-item.met svg{opacity:1;color:var(--ok);}
+
 .chips{display:flex;gap:10px;margin-top:8px}.chip{width:32px;height:32px;cursor:pointer;flex-shrink:0; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition:transform .2s ease;}.chip:hover{transform:scale(1.1)}.chip.on{outline:2px solid var(--t1); outline-offset: 3px;}
 
-/* Modern Buttons */
 .btn{width:100%;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit; border-radius: 12px; border:none; text-align:center;transition:all .2s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);}.btn:active{transform: translateY(1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08);}
 .btn-p{background:var(--acc);color:#fff;}.btn-p:hover{background:var(--acc-l); box-shadow: 0 6px 16px var(--acc-dim);}
 .btn-s{background:var(--s2);color:var(--t1); border: 1px solid var(--is);}.btn-s:hover{background:var(--s3);}
 .g8{height:8px}.sp{flex:1}
 .cl{display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;min-height:0; padding-right: 4px;}.cl::-webkit-scrollbar{width:6px}.cl::-webkit-scrollbar-thumb{background:var(--t3); border-radius: 10px;}
 
-/* Sleek Contact Rows */
 .cr{display:flex;align-items:center;gap:12px;background:var(--s2); border-radius: 16px; border: 1px solid var(--is); padding:10px 14px;cursor:pointer;transition:all .2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.03);}.cr:hover{background:var(--s3); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06);}.cr:active{transform: translateY(0);}
 .av{width:38px;height:38px; border-radius: 50%; display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0}
 .cn{font-size:14px;font-weight:600;color:var(--t1)}.cid{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3);margin-top:2px}
@@ -100,26 +97,21 @@ body::before {
 .bn{display:none;gap:8px;background:var(--bg-alpha); backdrop-filter: blur(20px); border-top:1px solid rgba(255,255,255,0.2); padding:10px 14px;flex-shrink:0; z-index: 20;}.bn.vis{display:flex}
 .bb{flex:1;text-align:center;padding:10px 4px;background:transparent; color:var(--t3);cursor:pointer;font-size:11px;font-weight:600; border-radius: 14px; border: none; font-family:inherit;transition:all .2s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.bb.on{background:var(--acc-dim);color:var(--acc); box-shadow: inset 0 0 0 1px var(--acc);}.bb:hover:not(.on){background:var(--s2);color:var(--t2)}
 
-/* Glassmorphic Popup Menu */
 .pp{position:absolute;top:54px;right:18px;background:var(--s1); border-radius: 16px; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.15); padding:18px 20px;width:220px;z-index:60;display:none; backdrop-filter: blur(20px);}.pp.open{display:block; animation: fadeIn 0.2s ease forwards;}
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .pp-sec{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:6px}.pp-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.pp-lbl{font-size:14px;font-weight:500;color:var(--t1)}
 
-/* Soft Toggle */
 .tog{width:40px;height:22px;background:var(--t3); border-radius: 12px; border:none;position:relative;cursor:pointer;flex-shrink:0; transition: background 0.2s ease;}.tok{position:absolute;top:3px;left:3px;width:16px;height:16px; border-radius: 50%; background:#fff;transition:left .2s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 5px rgba(0,0,0,0.2);}.tog.on{background:var(--acc);}.tog.on .tok{left:21px;}
 
 .pchips{display:flex;gap:10px;flex-wrap:wrap}.ppc{width:28px;height:28px;cursor:pointer; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition:transform .2s ease;flex-shrink:0}.ppc:hover{transform:scale(1.15)}.ppc.on{outline:2px solid var(--t1); outline-offset: 3px;}
 
-/* Modern Toasts */
 .toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--s1); border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 30px rgba(0,0,0,0.15); padding:10px 20px;font-size:14px;font-weight:500;color:var(--t1);white-space:nowrap;z-index:80;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(0.2, 0.8, 0.2, 1); backdrop-filter: blur(12px);}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Sent Indicator */
 .sent-indicator{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--acc-96);color:#fff;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:10px;box-shadow:0 20px 60px var(--acc-22);opacity:0;pointer-events:none;transition:all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);z-index:90;backdrop-filter:blur(16px)}
 .sent-indicator.visible{opacity:1;transform:translateX(-50%) translateY(0)}
 
 svg.g-ic {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
 
-/* Modern Range Slider */
 input[type=range] {
   -webkit-appearance: none;
   appearance: none;
@@ -176,7 +168,6 @@ input[type=range]::-moz-range-thumb:hover {
   filter: brightness(1.1);
 }
 
-/* Glassmorphic Session Timeout Modal */
 .t-mod{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(8px)}
 .t-mod.show{opacity:1;pointer-events:all}
 .t-box{background:var(--s1); border-radius: 24px; border: 1px solid rgba(255,255,255,0.2); padding:32px;width:90%;max-width:360px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.2); transform: translateY(20px) scale(0.95); transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); backdrop-filter: blur(16px);}
@@ -185,7 +176,6 @@ input[type=range]::-moz-range-thumb:hover {
 .t-tx{font-size:15px;color:var(--t2);margin-bottom:28px;line-height:1.5}
 .t-cnt{font-size:20px;font-weight:700;color:var(--acc)}
 
-/* Minimalist 3D Laser Axes */
 #ui-room-scene {
   position: absolute;
   inset: 0;
@@ -324,11 +314,26 @@ input[type=range]::-moz-range-thumb:hover {
     <div class="fr"><div class="fl">ID</div><input class="fi" placeholder="Your unique ID" id="li-id" autocomplete="off"></div>
     <div class="fr" id="fr-name" style="display:none;"><div class="fl">Display name</div><input class="fi" placeholder="How others see you" id="li-name" autocomplete="off"></div>
     <div class="fr"><div class="fl">Password</div><input type="password" class="fi" placeholder="Enter your password" id="li-pass" autocomplete="new-password" oninput="updatePasswordStrength(this.value)"></div>
+    
     <div class="pass-strength" id="pass-strength" style="display:none">
       <div class="pass-bar"><span id="pass-strength-bar"></span></div>
       <div class="pass-meta"><span id="pass-strength-text">Start typing</span><strong id="pass-strength-label">—</strong></div>
+      <div class="pass-reqs" id="pass-reqs">
+        <div id="req-len" class="req-item"><svg class="g-ic" style="font-size:12px; margin-right:6px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>At least 8 characters</div>
+        <div id="req-up" class="req-item"><svg class="g-ic" style="font-size:12px; margin-right:6px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>One uppercase letter</div>
+        <div id="req-num" class="req-item"><svg class="g-ic" style="font-size:12px; margin-right:6px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>One number</div>
+        <div id="req-sym" class="req-item"><svg class="g-ic" style="font-size:12px; margin-right:6px;" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></svg>One special character</div>
+      </div>
     </div>
-    
+      <!-- PASTE THIS DIRECTLY UNDER YOUR SIGN-UP FORM/BUTTON -->
+  <div class="password-requirements" style="font-size: 14px; color: #555; margin-top: 15px; font-family: sans-serif;">
+    <p style="margin: 0 0 5px 0;"><strong>Sign-Up Requirements:</strong></p>
+    <ul style="margin: 0; padding-left: 20px;">
+      <li>Password must be at least 8 characters long.</li>
+      <li>Must contain at least one uppercase letter and one number.</li>
+      <li>Must include a special character (e.g., !, @, #).</li>
+    </ul>
+  </div>
     <div style="flex: 1;"></div>
     <button class="btn btn-p" id="auth-btn" style="margin-top: 20px; padding: 14px 16px; font-size: 15px;" onclick="doAuth()">
       <svg class="g-ic" style="font-size:16px;" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M20 12h-13" /><path d="M17 9l3 3l-3 3" /></svg>
@@ -445,9 +450,9 @@ input[type=range]::-moz-range-thumb:hover {
 </div>
 
 <script>
+// Pointing back to the local backend port 5000
 const BACKEND_URL = 'http://127.0.0.1:5000';
 
-// Empty contacts array initially
 const contacts=[];
 
 let loggedIn=false,currentUser='',prev='s-login',accent='#534AB7',dark=false,manual=null;
@@ -567,14 +572,25 @@ function updatePasswordStrength(password) {
     const bar = document.getElementById('pass-strength-bar');
     const text = document.getElementById('pass-strength-text');
     const label = document.getElementById('pass-strength-label');
+    
+    const reqLen = document.getElementById('req-len');
+    const reqUp = document.getElementById('req-up');
+    const reqNum = document.getElementById('req-num');
+    const reqSym = document.getElementById('req-sym');
+
     if(!panel || !bar || !text || !label) return;
 
     if(!password) {
         panel.classList.toggle('show', authMode === 'signup');
-        bar.style.width = authMode === 'signup' ? '12%' : '0%';
-        bar.style.background = authMode === 'signup' ? '#7F77DD' : 'var(--s3)';
+        bar.style.width = authMode === 'signup' ? '0%' : '0%';
+        bar.style.background = 'var(--s3)';
         text.textContent = authMode === 'signup' ? 'Start typing' : 'Start typing';
-        label.textContent = authMode === 'signup' ? 'Use 8+ characters' : '—';
+        label.textContent = authMode === 'signup' ? 'Complete the checklist below' : '—';
+        
+        if(reqLen) reqLen.classList.remove('met');
+        if(reqUp) reqUp.classList.remove('met');
+        if(reqNum) reqNum.classList.remove('met');
+        if(reqSym) reqSym.classList.remove('met');
         return;
     }
 
@@ -583,12 +599,22 @@ function updatePasswordStrength(password) {
         return;
     }
 
+    const hasLen = password.length >= 8;
+    const hasUp = /[A-Z]/.test(password);
+    const hasNum = /[0-9]/.test(password);
+    const hasSym = /[^A-Za-z0-9]/.test(password);
+
+    if(reqLen) reqLen.classList.toggle('met', hasLen);
+    if(reqUp) reqUp.classList.toggle('met', hasUp);
+    if(reqNum) reqNum.classList.toggle('met', hasNum);
+    if(reqSym) reqSym.classList.toggle('met', hasSym);
+
     let score = 0;
-    if(password.length >= 8) score += 1;
+    if(hasLen) score += 1;
     if(password.length >= 12) score += 1;
-    if(/[A-Z]/.test(password)) score += 1;
-    if(/[0-9]/.test(password)) score += 1;
-    if(/[^A-Za-z0-9]/.test(password)) score += 1;
+    if(hasUp) score += 1;
+    if(hasNum) score += 1;
+    if(hasSym) score += 1;
 
     const width = Math.min(100, score * 20);
     let state = 'Weak';
@@ -597,7 +623,7 @@ function updatePasswordStrength(password) {
 
     if(score >= 4) {
         state = 'Strong';
-        color = '#0a6640';
+        color = 'var(--ok)';
         textLabel = 'Great job';
     } else if(score >= 3) {
         state = 'Good';
@@ -624,16 +650,14 @@ async function doAuth() {
     if (authMode === 'signup') {
         if(!id || !name || !pass){showT('Please enter ID, name, and password');return}
         
-        // Ensure the password meets the strength criteria before submitting
         let score = 0;
         if(pass.length >= 8) score += 1;
-        if(pass.length >= 12) score += 1;
         if(/[A-Z]/.test(pass)) score += 1;
         if(/[0-9]/.test(pass)) score += 1;
         if(/[^A-Za-z0-9]/.test(pass)) score += 1;
 
-        if (score < 3) {
-            showT('Password too weak! Please add numbers, uppercase letters, or symbols.');
+        if (score < 4) {
+            showT('Please meet all password requirements before signing up.');
             return;
         }
 
@@ -673,7 +697,6 @@ function processLoginSuccess(name) {
     ['pb-user','af-user','mn-user'].forEach(x=>document.getElementById(x).textContent=name);
     document.getElementById('bn').classList.add('vis');
     
-    // Un-hide the top-right log out button
     document.getElementById('top-lo-btn').classList.add('vis');
     
     renderPB();
@@ -695,7 +718,6 @@ function doLogout(){
   clearInterval(warnTimer);
   document.getElementById('t-mod').classList.remove('show');
   
-  // Hide top-right log out button
   document.getElementById('top-lo-btn').classList.remove('vis');
   
   document.getElementById('bn').classList.remove('vis');

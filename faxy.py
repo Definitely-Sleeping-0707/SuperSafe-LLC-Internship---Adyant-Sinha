@@ -37,7 +37,7 @@ def register_user():
         return jsonify({"error": "Missing ID, Username, or Password"}), 400
         
     if user_id in users_db:
-        return jsonify({"status": "error", "message": "ID already exists"}), 400
+        return jsonify({"status": "error", "message": "That ID is already in use."}), 400
         
     # Generate a unique salt and hash the password
     salt = bcrypt.gensalt()
@@ -87,7 +87,7 @@ def encrypt_and_send():
         files = [request.files['file']]
         
     if not files:
-        return jsonify({"error": "No file payload found"}), 400
+        return jsonify({"message": "No file was provided for transfer."}), 400
         
     recipient_id = request.form.get('recipient_id')
     
